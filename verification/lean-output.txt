@@ -1,0 +1,57 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking Uniform
+'ListGen.on_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.of_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Closure
+'ListGen.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.uniform_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.no_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stream
+'ListGen.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.stream_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Padding
+'ListGen.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Markers
+'ListGen.Design.injective' does not depend on any axioms
+'ListGen.Design.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Design.block_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Design.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Design.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Design.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Design.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Design.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cubes
+'ListGen.Cube.distinct' does not depend on any axioms
+'ListGen.Cube.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Cube.scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Cube.ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Cube.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Cube.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Recode
+'ListGen.injective_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.cover_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Codes
+'ListGen.Unary.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Unary.residue' depends on axioms: [propext, Quot.sound]
+'ListGen.Unary.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Regular
+'ListGen.Unary.by_length' depends on axioms: [propext, Quot.sound]
+'ListGen.Unary.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Unary
+'ListGen.Unary.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Unary.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Unary.regular_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.Unary.almost_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Hierarchy
+'ListGen.stream_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.one_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListGen.converse_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 11 modules; 43 axiom reports; fresh local objects.

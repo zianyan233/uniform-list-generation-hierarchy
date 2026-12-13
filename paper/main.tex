@@ -1,0 +1,139 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=29mm,right=29mm,headheight=13pt,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133F5B}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Uniform List Generation Does Not Decompose},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.09}
+\newcommand{\sct}[2]{\par\vspace{4pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\N}{\mathbb N}
+\newcommand{\yes}{\mathsf{Yes}}
+\newcommand{\no}{\mathsf{No}}
+\newcommand{\wait}{\mathsf{Wait}}
+\newcommand{\lang}{a^*b^*a^*}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\blank}{\mathord{\text{\textunderscore}}}
+\newcommand{\qend}{\hfill\(\square\)}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\ttt}[1]{{\small\texttt{#1}}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Uniform list generation}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Learning theory\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\newcommand{\dif}{\mathbin{\backslash}}
+\newcommand{\calF}{\mathcal F}
+\begin{document}
+\fontsize{11pt}{13.8pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 13 December 2026}\par
+\vspace{5pt}
+{\fontsize{18pt}{21pt}\selectfont\color{ink}\bfseries\raggedright
+Uniform List Generation Does Not Decompose\par}
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}\par
+\vspace{4pt}{\color{accent}\hrule}\vspace{7pt}
+
+\lead{Abstract.} A generator sees positive strings from a hidden language and must return a list containing a new positive string. We characterize the exact uniform threshold by the sizes of finite common cores with no small transversal of the residual languages. The intersected family itself may be infinite. We then show that a list of size \(k\) can be strictly more useful than \emph{any finite union} of classes allowing \(k-1\) guesses. For each \(k\ge2\), one countable family of infinite unary regular languages witnesses this gap from the very first observation. This answers both questions on uniform list generation in the conclusion of Charikar, Pabbaraju and Tewari [1].
+
+\sct{1}{The two questions}
+For identification in the limit, a list of \(k\) language guesses is equivalent to a cover by \(k\) individually identifiable families [1]. Does the same principle hold for generating new examples with a uniform guarantee? And what takes the place of closure dimension [2] in the presence of lists? The answer turns on a distinction between two choices. The generator can use its observations to decide \emph{which} languages its different slots should serve. A decomposition must assign a fixed class to each language before seeing any observations.
+
+\lead{Model.} Let \(\calF=(L_i)_{i\in I}\) consist of infinite subsets of a countably infinite universe \(U\). For a positive integer \(k\), the deterministic generator maps any finite ordered history \(h\) to \(k\) strings simultaneously. Write \(S(h)\) for the set of strings in \(h\). A threshold \(d\ge1\) works if
+\[
+  |S(h)|\ge d,\quad S(h)\subseteq L_i
+  \quad\Longrightarrow\quad
+  \exists r\in[k]\colon G_r(h)\in L_i\dif S(h)
+  \qquad (i\in I).
+\]
+Uniform \(k\)-list generation means that one such \(d\) and generator work for all targets. There is no membership feedback between guesses. Earlier guesses are not teacher examples. Repetitions of teacher examples are permitted. Replacing a tuple by exactly \(k\) distinct fresh strings makes no difference: retain all unseen entries once and pad with unused strings.
+
+This is the list version of [2, Definition 3], as suggested in [1, \S5]. A stream with at least \(d\) distinct observations must first pass through count \(d\): its count starts at zero and increases by at most one per step. The requirement then applies at every subsequent round, including the crossing. Every consistent history extends to a stream and even to an enumeration. For enumerations without repetition, one can instead present the observed set once in a fixed order; the construction below uses only that set. We do not assume computability for the characterization. The separating families do have effective presentations and generators.
+
+\newpage
+\sct{2}{Residual transversals give an exact threshold}
+For a nonempty set of indices \(J\subseteq I\), write \(X_J=\bigcap_{i\in J}L_i\). For finite \(X_J\) let \(\tau(J)\) be the least size of a finite set of strings meeting every \(L_i\dif X_J\), \(i\in J\), or \(\infty\) if none exists. Define
+\[
+   D_k(\calF)=\sup\{\, |X_J|:\ \varnothing\ne J\subseteq I,\quad
+                      |X_J|<\infty,\quad \tau(J)>k\,\},
+   \qquad \sup\varnothing=0.
+\]
+The condition tests the entire family of residual sets, not merely whether any two are disjoint.
+
+\lead{Theorem 1.} A positive threshold \(d\) works with \(k\ge1\) slots if and only if \(D_k(\calF)<d\). In particular the least positive threshold is \(1+D_k(\calF)\), including the value \(\infty\).
+
+\lead{Proof.} Let \(J\) have finite core \(X_J\) of size at least \(d\). Present that core once in a fixed order. Every target in \(J\) is still possible. The very same tuple must hit each residual set, even if other targets remain possible. Thus \(\tau(J)\le k\).
+
+Conversely, let \(S\) be the observed set, \(|S|\ge d\), and take the \emph{whole} set of compatible indices \(J=\{i:S\subseteq L_i\}\). If it is empty there is no obligation. A common point outside \(S\), if one exists, suffices by itself. Otherwise \(X_J=S\), so the bound on \(D_k\) supplies a transversal of size at most \(k\). Choose one for each such \(S\). The resulting generator uses no hidden information.\qend
+
+\lead{One slot.} The condition \(\tau(J)>1\) is automatic: a common point cannot be outside the intersection. For a realizable sample \(S\), its closure in [2, Definition 6] is the intersection over its compatible indices. This includes \(S\), and every finite core \(X_J\) equals its own closure: all indices of \(J\) are compatible with it. Hence \(D_1\) is exactly the ordinary closure dimension. The proof also works if finite targets are admitted: a finite language alone forces \(d>|L_i|\), making the requirement on that target vacuous.
+
+\lead{Infinite subfamilies matter.} In disjoint blocks indexed by \(b\ge1\), give every language of block \(b\) the same \(b\) markers plus one tail \(\{t:t\ge i\}\) of a separate copy of the naturals, one language per \(i\). Every nonempty finite subfamily has infinite or empty intersection. Yet the entire block has core size \(b\) and no finite residual transversal. Thus every \(D_k\) is infinite.
+
+\lead{Covers.} A cover by \(m\) uniformly \(j\)-list generatable families is equivalent to a coloring of the indices with \(m\) colors and a common \(d\) such that no monochromatic \(J\) has finite core of size at least \(d\) and \(\tau(J)>j\). Indeed assign each index any one covering class, maximize the finitely many thresholds, and apply Theorem 1 in both directions. Pooling the tuples yields an \(mj\)-list generator. In particular \(k\) ordinary classes suffice for \(k\) slots.
+
+\newpage
+\sct{3}{A strict hierarchy against finite covers}
+
+\lead{Theorem 2.} For every \(k\ge2\) there is a countably infinite collection \(\calF_k\) of distinct infinite unary regular languages, with pairwise finite intersections, such that
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item \(\calF_k\) admits uniform \(k\)-list generation with threshold \(1\);
+\item for every finite \(m\) and \(1\le j<k\), it is not a union of \(m\) uniformly \(j\)-list generatable collections.
+\end{enumerate}
+This refutes the proposed converse in [1, \S5] for every \(k\ge2\); for \(k=1\) the equivalence is immediate.
+
+\lead{Construction.} Fix \(k\). Take separate copies of the finite cubes \([k]^q\), one for each pair of nonnegative integers \((N,q)\). Here \(q\) is dimension and \(N\) is a marker multiplicity. A vertex \(v\), including its cube label, indexes a language \(L_v\). A combinatorial line \(\ell\) is a pattern with fixed letters and a nonempty set of wildcard positions. Substituting the \emph{same} letter in every wildcard gives \(k\) distinct words. Give each line its own block \(B_\ell\) of \(N\) markers, all such blocks disjoint. Give each vertex its own private points \(P(v,t)\), \(t\ge0\), disjoint from all markers. Put
+\[
+   L_v=\{P(v,t):t\ge0\}\ \cup\ \bigcup_{\ell\ni v}B_\ell.
+\]
+There are only finitely many marker points at each vertex. The private sets give infinitude and distinguish all vertices.
+
+\lead{Upper bound.} A private example identifies a single vertex. A marker identifies a line, hence at most \(k\) possible targets. At any nonempty history, use its first example to form this candidate set. Return one fresh private point for each candidate, padding as necessary. One entry works for the true target.
+
+\lead{Lower bound.} For two distinct vertices \(v,w\) of a line \(\ell\), one has exactly
+\[
+                 L_v\cap L_w=B_\ell.
+\]
+Indeed any shared marker belongs to a line containing both words. Its wildcards must be precisely the positions where the words differ; the other positions specify all fixed letters. Thus it is \(\ell\). There are no shared private points.
+
+Suppose a finite cover as in part 2 exists. Fix its coloring and common threshold \(d\) as in Section 2. First set \(N=d\). By the finite Hales--Jewett theorem [3] there is a dimension \(q\) such that every \(m\)-coloring of \([k]^q\) has a monochromatic line. Apply this to the copy labeled \((N,q)\). Its line gives \(k\) targets of one color whose core is exactly \(B_\ell\). Outside that block the targets are pairwise disjoint, so their transversal number is exactly \(k\). This contradicts the coloring criterion. For \(k=2\) even a chain of \(m+1\) Boolean words suffices: two have the same color, and every distinct comparable pair forms a line.
+
+\newpage
+\sct{4}{Unary realization and verification}
+
+\lead{An effective unary encoding.} Enumerate vertices by \(N+q\), then \(N\), then lexicographic word, giving a zero-based index \(i(v)\). Enumerate pairs \((\ell,t)\) by \(N+q+t\), then \(N,q\), then lexicographic pattern, giving \(b(\ell,t)\). Each stage is finite. Pairs with \(t\ge N\) are unused but have indices. On the one-letter alphabet use the lengths
+\[
+    P(v,t):\quad 2^{i(v)+1}(2t+1),\qquad
+    B_\ell:\quad 2b(\ell,t)+1,\quad 0\le t<N.
+\]
+The positive even lengths have unique odd part and power of two. The odd lengths distinguish the markers. Length zero is unused. Thus the coding is injective. For a given vertex the language is a single residue class modulo \(2^{i(v)+2}\) plus finitely many odd lengths. A DFA tracks both the length modulo this period and the exact length clipped at a bound above all the exceptional lengths. This proves regularity and completes Theorem 2.\qend
+
+To implement the generator, decode an even positive length by its power of two and an odd length by its marker index. An invalid first observation permits arbitrary outputs. Otherwise enumerate fresh private lengths for the at most \(k\) candidates. No oracle testing the guesses against the target is used. This is a computability statement, not a claim about running time or automaton size.
+
+\lead{Formal verification.} The Lean 4.33.1 development proves the criterion on ordered histories, its stream formulation, the distinct-output variant, the one-slot specialization, the color characterization and pooling. The theorem \ttt{ListGen.hierarchy} includes the infinite unary regular class, the threshold-one guarantee on streams and the obstruction to all smaller finite covers. It uses Mathlib's proof of Hales--Jewett. In particular, the DFA and the proof that every off-line marker fails to be shared are formalized. The explicit indexing algorithm, the no-repeat enumeration observation and the infinite-subfamily example are given in prose.
+
+\lead{Exact checks.} The accompanying scripts compare residual obstructions with direct sample optimization on all \(65\,535\) nonempty families of distinct subsets of four markers augmented with private tails. They check every vertex pair across 34 finite cubes, test two-color constraints by exhaustive branching with propagation, and replay the unary algorithm on \(13\,616\) histories. These tests do not replace the general proofs.
+
+\lead{Disclosure.} AI tools assisted substantially in mathematical exploration, writing, formalization and checking. This preprint has not been peer reviewed.
+
+\sct{}{References}
+{\small
+[1] M. Charikar, C. Pabbaraju and A. Tewari. \href{https://proceedings.mlr.press/v336/charikar26a.html}{A characterization of list language identification in the limit}. COLT 2026, PMLR 336:1022--1053. See the conference PDF, \S5, p.~13.
+
+[2] J. Li, V. Raman and A. Tewari. \href{https://proceedings.mlr.press/v291/raman25a.html}{Generation through the lens of learning theory}. COLT 2025, PMLR 291:4740--4776. Definitions 3 and 6, Theorem 9.
+
+[3] A. W. Hales and R. I. Jewett. \href{https://doi.org/10.2307/1993764}{Regularity and positional games}. Trans. Amer. Math. Soc. 106 (1963), 222--229.
+}
+\end{document}

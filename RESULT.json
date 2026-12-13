@@ -1,0 +1,57 @@
+{
+  "status": "SOLVED",
+  "scope": "Both uniform generation questions in the last paragraph of §5 of the COLT 2026 proceedings version. Not identification or rates.",
+  "headline": "Uniform List Generation Does Not Decompose",
+  "source": "https://proceedings.mlr.press/v336/charikar26a.html",
+  "theorems": [
+    "ListGen.stream_dimension",
+    "ListGen.distinct",
+    "ListGen.one",
+    "ListGen.no_mono",
+    "ListGen.pool",
+    "ListGen.one_color",
+    "ListGen.hierarchy",
+    "ListGen.converse_fails"
+  ],
+  "lean_files": [
+    "lean/Uniform.lean",
+    "lean/Closure.lean",
+    "lean/Stream.lean",
+    "lean/Padding.lean",
+    "lean/Markers.lean",
+    "lean/Cubes.lean",
+    "lean/Recode.lean",
+    "lean/Codes.lean",
+    "lean/Regular.lean",
+    "lean/Unary.lean",
+    "lean/Hierarchy.lean"
+  ],
+  "toolchain": "Lean v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verify_cmd": [
+    "bash verification/python.sh",
+    "bash verification/lean.sh",
+    "cd lean && lake build UniformListGeneration"
+  ],
+  "clean_run": {
+    "python": {
+      "seconds": 1.471,
+      "exit": 0
+    },
+    "lean": {
+      "seconds": 16.925,
+      "exit": 0,
+      "probes": 43,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "lake": {
+      "seconds": 15.13,
+      "exit": 0
+    }
+  },
+  "boundaries": "Lean 4.33.1 / Mathlib: the threshold criterion including streams, the one-slot specialization, finite covers, the Hales–Jewett hierarchy and unary DFA encoding. Three exact Python checks. Effective enumeration is described in prose; there is no claim of end-to-end extracted computation."
+}

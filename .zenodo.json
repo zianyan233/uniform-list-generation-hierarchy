@@ -1,0 +1,27 @@
+{
+  "title": "Uniform List Generation Does Not Decompose",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "v1.0.0",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>Complete answers to the two uniform list generation questions in Charikar, Pabbaraju and Tewari (COLT 2026, Section 5): an exact threshold in terms of residual transversals and an effective unary regular hierarchy separating k guesses from every finite union of classes using fewer guesses. Includes the manuscript, Lean 4 formal proofs, and exact Python verification.</p>",
+  "license": "MIT",
+  "keywords": [
+    "learning theory",
+    "uniform generation",
+    "regular languages",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://proceedings.mlr.press/v336/charikar26a.html",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
