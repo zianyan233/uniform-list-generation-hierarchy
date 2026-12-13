@@ -15,5 +15,7 @@
   "tex": "paper/main.tex",
   "abstract": "We characterize the optimal uniform k-list generation threshold as one plus the supremum of finite common-core sizes of subfamilies whose residual languages admit no k-point transversal. For every k ≥ 2 we construct a countably infinite family of pairwise almost disjoint infinite unary regular languages for which k guesses suffice after the first observation but no finite union of classes using fewer guesses suffices. This answers the uniform generation questions in Charikar, Pabbaraju and Tewari (COLT 2026, §5).",
   "verification": "Lean 4.33.1 / Mathlib: the threshold criterion including streams, the one-slot specialization, finite covers, the Hales–Jewett hierarchy and unary DFA encoding. Three exact Python checks. Effective enumeration is described in prose; there is no claim of end-to-end extracted computation.",
-  "aiDisclosure": "AI tools assisted substantially in mathematical exploration, writing, formalization and checking. This preprint has not been peer reviewed."
+  "aiDisclosure": "AI tools assisted substantially in mathematical exploration, writing, formalization and checking. This preprint has not been peer reviewed.",
+  "doi": "10.5281/zenodo.25139958",
+  "zenodoDoi": "10.5281/zenodo.25139958"
 }
